@@ -19,12 +19,13 @@ import {
 } from "react-icons/fa";
 import React, { useState } from "react";
 
-import NavigationBar from "../components/Navbar";
 import portfolioData from "../data/portfolioData";
-import { useNavigate } from "react-router-dom";
 
-const ContactPage: React.FC = () => {
-  const navigate = useNavigate();
+interface ContactPageProps {
+  scrollToSection: (sectionId: string) => void;
+}
+
+const ContactPage: React.FC<ContactPageProps> = ({ scrollToSection }) => {
   const { contact } = portfolioData;
 
   // Form state management
@@ -106,9 +107,10 @@ const ContactPage: React.FC = () => {
       // Show success state
       setIsSubmitted(true);
 
-      // Navigate to home page after 3 seconds
+      // Reset form after 3 seconds
       setTimeout(() => {
-        navigate("/");
+        setIsSubmitted(false);
+        setFormData({ name: "", email: "", subject: "", message: "" });
       }, 3000);
     } catch (error) {
       console.error("Error submitting form:", error);
@@ -122,9 +124,6 @@ const ContactPage: React.FC = () => {
   if (isSubmitted) {
     return (
       <div className="min-vh-100 d-flex flex-column">
-        <div className="flex-shrink-0">
-          <NavigationBar />
-        </div>
         <Container className="flex-grow-1 d-flex align-items-center justify-content-center">
           <Row className="justify-content-center w-100">
             <Col md={8} className="text-center">
@@ -134,11 +133,8 @@ const ContactPage: React.FC = () => {
                 Thank you for reaching out. I'll get back to you as soon as
                 possible.
               </p>
-              <p className="text-muted">
-                Redirecting to home page in a few seconds...
-              </p>
-              <Button variant="primary" onClick={() => navigate("/")}>
-                Go Home Now
+              <Button variant="primary" onClick={() => scrollToSection("home")}>
+                Go Home
               </Button>
             </Col>
           </Row>
@@ -148,9 +144,7 @@ const ContactPage: React.FC = () => {
   }
 
   return (
-    <div>
-      <NavigationBar />
-
+    <section id="contact" className="py-5">
       <Container>
         {/* Header Section */}
         <Row className="mb-4">
@@ -353,7 +347,7 @@ const ContactPage: React.FC = () => {
                     <Button
                       type="button"
                       variant="outline-secondary"
-                      onClick={() => navigate("/")}
+                      onClick={() => scrollToSection("home")}
                     >
                       Cancel
                     </Button>
@@ -379,13 +373,13 @@ const ContactPage: React.FC = () => {
                 <div className="d-flex flex-wrap gap-2 justify-content-center">
                   <Button
                     variant="outline-primary"
-                    onClick={() => navigate("/projects")}
+                    onClick={() => scrollToSection("projects")}
                   >
                     View My Work
                   </Button>
                   <Button
                     variant="outline-success"
-                    onClick={() => navigate("/")}
+                    onClick={() => scrollToSection("home")}
                   >
                     Learn More About Me
                   </Button>
@@ -395,7 +389,7 @@ const ContactPage: React.FC = () => {
           </Col>
         </Row>
       </Container>
-    </div>
+    </section>
   );
 };
 

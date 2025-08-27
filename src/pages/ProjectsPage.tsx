@@ -1,18 +1,18 @@
 import { Badge, Button, Card, Col, Container, Row } from "react-bootstrap";
-import {
-  FaArrowLeft,
-  FaCode,
-  FaExternalLinkAlt,
-  FaGithub,
-} from "react-icons/fa";
+import { FaCode, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 
-import NavigationBar from "../components/Navbar";
 import React from "react";
 import portfolioData from "../data/portfolioData";
-import { useNavigate } from "react-router-dom";
 
-const ProjectsPage: React.FC = () => {
-  const navigate = useNavigate();
+interface ProjectsPageProps {
+  scrollToSection: (sectionId: string) => void;
+  onProjectSelect: (projectId: number) => void;
+}
+
+const ProjectsPage: React.FC<ProjectsPageProps> = ({
+  scrollToSection,
+  onProjectSelect,
+}) => {
   const { projects } = portfolioData;
 
   const categories = ["All", "Frontend", "Backend", "Full Stack"] as const;
@@ -25,23 +25,11 @@ const ProjectsPage: React.FC = () => {
       : projects.filter((project) => project.category === selectedCategory);
 
   return (
-    <div>
-      <NavigationBar />
-
+    <section id="projects" className="py-5 bg-light">
       <Container>
         {/* Header Section */}
         <Row className="mb-4">
           <Col className="text-center">
-            <div className="d-flex align-items-center justify-content-center mb-3">
-              <Button
-                variant="outline-secondary"
-                className="me-3"
-                onClick={() => navigate("/")}
-              >
-                <FaArrowLeft className="me-2" />
-                Back to Home
-              </Button>
-            </div>
             <h1 className="display-4 fw-bold mb-3">
               <FaCode className="me-3 text-primary" />
               My Projects
@@ -123,7 +111,7 @@ const ProjectsPage: React.FC = () => {
                         variant="primary"
                         size="sm"
                         className="flex-fill"
-                        onClick={() => navigate(`/projects/${project.id}`)}
+                        onClick={() => onProjectSelect(project.id)}
                       >
                         <FaCode className="me-2" />
                         View Details
@@ -169,7 +157,7 @@ const ProjectsPage: React.FC = () => {
                 <Button
                   variant="primary"
                   size="lg"
-                  onClick={() => navigate("/contact")}
+                  onClick={() => scrollToSection("contact")}
                 >
                   <FaCode className="me-2" />
                   Get In Touch
@@ -179,7 +167,7 @@ const ProjectsPage: React.FC = () => {
           </Col>
         </Row>
       </Container>
-    </div>
+    </section>
   );
 };
 

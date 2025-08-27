@@ -10,10 +10,12 @@ import {
 import NavigationBar from "../components/Navbar";
 import React from "react";
 import portfolioData from "../data/portfolioData";
-import { useNavigate } from "react-router-dom";
 
-const HomePage: React.FC = () => {
-  const navigate = useNavigate();
+interface HomePageProps {
+  scrollToSection: (sectionId: string) => void;
+}
+
+const HomePage: React.FC<HomePageProps> = ({ scrollToSection }) => {
   const { personal, skills, experiences } = portfolioData;
 
   return (
@@ -21,7 +23,11 @@ const HomePage: React.FC = () => {
       <NavigationBar />
 
       {/* Hero Section */}
-      <section className="bg-primary text-white py-5">
+      <section
+        id="home"
+        className="bg-primary text-white py-5"
+        style={{ marginTop: "80px" }}
+      >
         <Container>
           <Row className="align-items-center justify-content-center">
             <Col lg={8} className="text-center">
@@ -33,7 +39,7 @@ const HomePage: React.FC = () => {
                 <Button
                   variant="warning"
                   size="lg"
-                  onClick={() => navigate("/projects")}
+                  onClick={() => scrollToSection("projects")}
                 >
                   <FaRocket className="me-2" />
                   View My Work
@@ -41,7 +47,7 @@ const HomePage: React.FC = () => {
                 <Button
                   variant="outline-light"
                   size="lg"
-                  onClick={() => navigate("/contact")}
+                  onClick={() => scrollToSection("contact")}
                 >
                   <FaEnvelope className="me-2" />
                   Get In Touch
@@ -176,7 +182,7 @@ const HomePage: React.FC = () => {
               <Button
                 variant="warning"
                 size="lg"
-                onClick={() => navigate("/contact")}
+                onClick={() => scrollToSection("contact")}
               >
                 <FaEnvelope className="me-2" />
                 Start a Conversation
