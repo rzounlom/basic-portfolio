@@ -1,40 +1,31 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import {
-  Container,
-  Row,
-  Col,
-  Card,
-  Form,
-  Button,
   Alert,
+  Button,
+  Card,
+  Col,
+  Container,
+  Form,
+  Row,
 } from "react-bootstrap";
 import {
+  FaCheck,
   FaEnvelope,
-  FaPhone,
+  FaGithub,
+  FaLinkedin,
   FaMapMarkerAlt,
   FaPaperPlane,
-  FaCheck,
+  FaPhone,
+  FaTwitter,
 } from "react-icons/fa";
-import NavigationBar from "../components/Navbar";
+import React, { useState } from "react";
 
-/**
- * ContactPage Component
- *
- * This page demonstrates form handling with React Router navigation.
- * It shows how to use the useNavigate hook for programmatic navigation
- * after form submission, which is a common pattern in web applications.
- *
- * Key concepts demonstrated:
- * - Form state management with useState
- * - Form validation
- * - useNavigate for post-submission navigation
- * - Conditional rendering based on form state
- * - Form submission handling
- */
+import NavigationBar from "../components/Navbar";
+import portfolioData from "../data/portfolioData";
+import { useNavigate } from "react-router-dom";
+
 const ContactPage: React.FC = () => {
-  // useNavigate hook for programmatic navigation
   const navigate = useNavigate();
+  const { contact } = portfolioData;
 
   // Form state management
   const [formData, setFormData] = useState({
@@ -131,14 +122,16 @@ const ContactPage: React.FC = () => {
   if (isSubmitted) {
     return (
       <div className="min-vh-100 d-flex flex-column">
-        <NavigationBar />
+        <div className="flex-shrink-0">
+          <NavigationBar />
+        </div>
         <Container className="flex-grow-1 d-flex align-items-center justify-content-center">
           <Row className="justify-content-center w-100">
             <Col md={8} className="text-center">
               <FaCheck className="display-1 text-success mb-4" />
               <h2 className="mb-4">Message Sent Successfully!</h2>
-              <p className="lead mb-4">
-                Thank you for contacting us. We'll get back to you as soon as
+              <p className="text-muted">
+                Thank you for reaching out. I'll get back to you as soon as
                 possible.
               </p>
               <p className="text-muted">
@@ -161,23 +154,24 @@ const ContactPage: React.FC = () => {
       <Container>
         {/* Header Section */}
         <Row className="mb-4">
-          <Col>
+          <Col className="text-center">
             <h1 className="mb-3">
               <FaEnvelope className="me-2" />
-              Contact Us
+              Get In Touch
             </h1>
             <p className="lead">
-              Have questions about React Router? We'd love to hear from you!
+              I'm always interested in hearing about new opportunities and
+              exciting projects. Let's discuss how we can work together!
             </p>
           </Col>
         </Row>
 
-        <Row>
+        <Row className="justify-content-center">
           {/* Contact Information */}
           <Col lg={4} className="mb-4">
             <Card className="h-100">
               <Card.Body>
-                <h4 className="mb-4">Get in Touch</h4>
+                <h4 className="mb-4">Contact Information</h4>
 
                 <div className="mb-4">
                   <div className="d-flex align-items-center mb-3">
@@ -185,9 +179,7 @@ const ContactPage: React.FC = () => {
                     <div>
                       <strong>Email</strong>
                       <br />
-                      <a href="mailto:info@reactrouterdemo.com">
-                        info@reactrouterdemo.com
-                      </a>
+                      <a href={`mailto:${contact.email}`}>{contact.email}</a>
                     </div>
                   </div>
 
@@ -196,29 +188,55 @@ const ContactPage: React.FC = () => {
                     <div>
                       <strong>Phone</strong>
                       <br />
-                      <a href="tel:+1234567890">+1 (234) 567-890</a>
+                      <a href={`tel:${contact.phone}`}>{contact.phone}</a>
                     </div>
                   </div>
 
-                  <div className="d-flex align-items-center">
+                  <div className="d-flex align-items-center mb-4">
                     <FaMapMarkerAlt className="text-primary me-3" size={20} />
                     <div>
-                      <strong>Address</strong>
+                      <strong>Location</strong>
                       <br />
-                      123 React Street
+                      {contact.location}
                       <br />
-                      JavaScript City, JS 12345
+                      Available for remote work
                     </div>
                   </div>
                 </div>
 
+                <div className="mb-4">
+                  <h6 className="mb-3">Connect With Me</h6>
+                  <div className="d-flex gap-3">
+                    <a
+                      href={contact.github}
+                      className="text-decoration-none social-icon"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <FaGithub size={24} className="text-dark" />
+                    </a>
+                    <a
+                      href={contact.linkedin}
+                      className="text-decoration-none social-icon"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <FaLinkedin size={24} className="text-primary" />
+                    </a>
+                    <a
+                      href={contact.twitter}
+                      className="text-decoration-none social-icon"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <FaTwitter size={24} className="text-info" />
+                    </a>
+                  </div>
+                </div>
+
                 <div className="bg-light p-3 rounded">
-                  <h6>React Router Demo</h6>
-                  <p className="mb-0 small">
-                    This is a comprehensive demo showcasing React Router v6
-                    concepts including routing, navigation, and dynamic
-                    parameters.
-                  </p>
+                  <h6>Availability</h6>
+                  <p className="mb-0 small">{contact.availability}</p>
                 </div>
               </Card.Body>
             </Card>
@@ -228,7 +246,7 @@ const ContactPage: React.FC = () => {
           <Col lg={8}>
             <Card>
               <Card.Body>
-                <h4 className="mb-4">Send us a Message</h4>
+                <h4 className="mb-4">Send me a Message</h4>
 
                 {errors.submit && (
                   <Alert variant="danger" className="mb-4">
@@ -282,10 +300,10 @@ const ContactPage: React.FC = () => {
                       isInvalid={!!errors.subject}
                     >
                       <option value="">Select a subject</option>
-                      <option value="general">General Inquiry</option>
-                      <option value="technical">Technical Support</option>
-                      <option value="feedback">Feedback</option>
-                      <option value="partnership">Partnership</option>
+                      <option value="project">Project Inquiry</option>
+                      <option value="job">Job Opportunity</option>
+                      <option value="collaboration">Collaboration</option>
+                      <option value="consultation">Consultation</option>
                       <option value="other">Other</option>
                     </Form.Select>
                     <Form.Control.Feedback type="invalid">
@@ -302,7 +320,7 @@ const ContactPage: React.FC = () => {
                       value={formData.message}
                       onChange={handleInputChange}
                       isInvalid={!!errors.message}
-                      placeholder="Tell us about your inquiry..."
+                      placeholder="Tell me about your project or opportunity..."
                     />
                     <Form.Control.Feedback type="invalid">
                       {errors.message}
@@ -346,32 +364,30 @@ const ContactPage: React.FC = () => {
           </Col>
         </Row>
 
-        {/* Navigation Examples */}
+        {/* Additional Info */}
         <Row className="mt-5">
-          <Col>
-            <Card className="bg-light">
-              <Card.Body className="text-center">
-                <h5>Navigation Examples</h5>
+          <Col className="text-center">
+            <Card className="bg-light border-0">
+              <Card.Body className="py-5">
+                <h5>What I'm Looking For</h5>
                 <p className="mb-3">
-                  This page demonstrates form handling with React Router
-                  navigation. After successful submission, the page
-                  automatically redirects to the home page.
+                  I'm passionate about creating meaningful applications and
+                  solving complex problems. Whether you have a project idea, a
+                  job opportunity, or just want to connect, I'd love to hear
+                  from you.
                 </p>
                 <div className="d-flex flex-wrap gap-2 justify-content-center">
                   <Button
                     variant="outline-primary"
-                    onClick={() => navigate("/products")}
+                    onClick={() => navigate("/projects")}
                   >
-                    Browse Products
+                    View My Work
                   </Button>
                   <Button
                     variant="outline-success"
-                    onClick={() => navigate("/about")}
+                    onClick={() => navigate("/")}
                   >
-                    Learn More
-                  </Button>
-                  <Button variant="outline-info" onClick={() => navigate(-1)}>
-                    Go Back
+                    Learn More About Me
                   </Button>
                 </div>
               </Card.Body>

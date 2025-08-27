@@ -1,8 +1,9 @@
 {
-  "name": "react-router-basics",
+  "name": "developer-portfolio",
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "description": "A modern web developer portfolio site built with React, TypeScript, and React Bootstrap",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

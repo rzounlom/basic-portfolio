@@ -1,12 +1,13 @@
-import React from "react";
+import { Container, Nav, Navbar } from "react-bootstrap";
+import { FaCode, FaEnvelope, FaHome } from "react-icons/fa";
 import { Link, useLocation } from "react-router-dom";
-import { Navbar, Nav, Container } from "react-bootstrap";
-import { FaHome, FaInfoCircle, FaBoxes, FaEnvelope } from "react-icons/fa";
+
+import React from "react";
 
 /**
  * Navbar Component
  *
- * This component demonstrates how to create a persistent navigation bar that appears
+ * This component creates a persistent navigation bar that appears
  * on all pages. It uses the Link component from react-router-dom for client-side navigation.
  *
  * Key concepts demonstrated:
@@ -25,8 +26,8 @@ const NavigationBar: React.FC = () => {
       <Container>
         {/* Brand/Logo - using Link to make it navigate to home */}
         <Navbar.Brand as={Link} to="/">
-          <FaHome className="me-2" />
-          React Router Demo
+          <FaCode className="me-2" />
+          Developer Portfolio
         </Navbar.Brand>
 
         {/* Hamburger menu for mobile */}
@@ -52,22 +53,13 @@ const NavigationBar: React.FC = () => {
 
             <Nav.Link
               as={Link}
-              to="/about"
-              className={location.pathname === "/about" ? "active" : ""}
-            >
-              <FaInfoCircle className="me-1" />
-              About
-            </Nav.Link>
-
-            <Nav.Link
-              as={Link}
-              to="/products"
+              to="/projects"
               className={
-                location.pathname.startsWith("/products") ? "active" : ""
+                location.pathname.startsWith("/projects") ? "active" : ""
               }
             >
-              <FaBoxes className="me-1" />
-              Products
+              <FaCode className="me-1" />
+              Projects
             </Nav.Link>
 
             <Nav.Link

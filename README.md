@@ -1,274 +1,108 @@
-# React Router v6 Basics Demo
+# Developer Portfolio
 
-A comprehensive demonstration of React Router v6.30.1 concepts designed to teach beginner developers the fundamentals of client-side routing in React applications.
+A modern, responsive web developer portfolio site built with React, TypeScript, and React Bootstrap.
 
-## 🚀 Features
+## Features
 
-This demo showcases all the essential React Router concepts:
+- **Home/About Page**: Personal introduction, skills, and work experience
+- **Projects Page**: Showcase of development projects with filtering by category
+- **Project Detail Pages**: In-depth information about individual projects
+- **Contact Page**: Contact form and professional contact information
+- **Responsive Design**: Mobile-first approach using React Bootstrap
+- **Modern UI**: Clean, professional design with smooth navigation
 
-- **Route Setup**: Using `createBrowserRouter` and `RouterProvider`
-- **Navigation**: `Link` component and `useNavigate` hook
-- **Dynamic Routes**: URL parameters with `useParams`
-- **Data Fetching**: Loading states and error handling
-- **Form Handling**: Navigation after form submission
-- **Persistent Navigation**: Navbar that appears on all pages
+## Technologies Used
 
-## 📁 Project Structure
+- **Frontend**: React 19, TypeScript
+- **Styling**: React Bootstrap, Bootstrap 5
+- **Icons**: React Icons
+- **Routing**: React Router v6
+- **Build Tool**: Vite
+- **Development**: ESLint, TypeScript
+
+## Project Structure
 
 ```
 src/
-├── App.tsx                 # Main router configuration
 ├── components/
-│   └── Navbar.tsx         # Persistent navigation component
+│   └── Navbar.tsx          # Navigation component
 ├── pages/
-│   ├── HomePage.tsx       # Landing page with navigation examples
-│   ├── AboutPage.tsx      # Demonstrates useNavigate hook
-│   ├── ProductsPage.tsx   # Data fetching with loading states
-│   ├── ProductDetailPage.tsx # Dynamic routing with useParams
-│   └── ContactPage.tsx    # Form handling and navigation
-└── App.css               # Custom styling
+│   ├── HomePage.tsx        # Home/About page
+│   ├── ProjectsPage.tsx    # Projects listing page
+│   ├── ProjectDetailPage.tsx # Individual project page
+│   └── ContactPage.tsx     # Contact form page
+├── App.tsx                 # Main app with routing
+└── main.tsx               # Entry point
 ```
 
-## 🛠️ Installation
+## Getting Started
 
-1. Clone the repository
-2. Install dependencies:
+1. **Install dependencies**:
+
    ```bash
    npm install
    ```
-3. Start the development server:
+
+2. **Start development server**:
+
    ```bash
    npm run dev
    ```
-4. Open [http://localhost:5173](http://localhost:5173) in your browser
 
-## 📚 Learning Concepts
+3. **Build for production**:
+   ```bash
+   npm run build
+   ```
 
-### 1. Router Setup (`src/App.tsx`)
+## Pages
 
-The main router configuration demonstrates:
+### Home Page (`/`)
 
-- `createBrowserRouter`: Modern router setup using HTML5 History API
-- Route configuration with paths and components
-- Dynamic route parameters (`/products/:id`)
+- Personal introduction and hero section
+- Skills and technologies showcase
+- Work experience timeline
+- Call-to-action sections
 
-```typescript
-const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <HomePage />,
-  },
-  {
-    path: "/products/:id", // Dynamic parameter
-    element: <ProductDetailPage />,
-  },
-]);
-```
+### Projects (`/projects`)
 
-### 2. Navigation Components (`src/components/Navbar.tsx`)
+- Grid layout of project cards
+- Category filtering (Frontend, Backend, Full Stack)
+- Project previews with technology tags
+- Navigation to detailed project pages
 
-The persistent navbar shows:
+### Project Detail (`/projects/:id`)
 
-- `Link` component for declarative navigation
-- `useLocation` hook for active state styling
-- Bootstrap integration for responsive design
+- Comprehensive project information
+- Project screenshots gallery
+- Technologies used
+- Challenges and solutions
+- Links to live demo and source code
 
-### 3. Link Component (`src/pages/HomePage.tsx`)
+### Contact (`/contact`)
 
-Demonstrates different ways to use the `Link` component:
+- Professional contact form
+- Contact information and social links
+- Form validation and submission handling
+- Professional availability information
 
-- Simple text links
-- Button-style links
-- Links with icons
-- Links to dynamic routes
+## Customization
 
-```typescript
-<Link to="/about" className="btn btn-primary">
-  About Us
-</Link>
+The portfolio is designed to be easily customizable:
 
-<Link to={`/products/${product.id}`}>
-  View Details
-</Link>
-```
+- Update personal information in `HomePage.tsx`
+- Modify project data in `ProjectsPage.tsx` and `ProjectDetailPage.tsx`
+- Customize contact information in `ContactPage.tsx`
+- Adjust styling using Bootstrap classes and custom CSS
 
-### 4. useNavigate Hook (`src/pages/AboutPage.tsx`)
+## Deployment
 
-Shows programmatic navigation patterns:
+The site can be deployed to any static hosting service:
 
-- Basic navigation: `navigate('/path')`
-- Go back: `navigate(-1)`
-- Replace current page: `navigate('/path', { replace: true })`
+- **Netlify**: Drag and drop the `dist` folder
+- **Vercel**: Connect your GitHub repository
+- **GitHub Pages**: Use the `gh-pages` package
+- **AWS S3**: Upload the `dist` folder to an S3 bucket
 
-```typescript
-const navigate = useNavigate();
-
-// Navigate to products page
-navigate("/products");
-
-// Go back one page
-navigate(-1);
-
-// Replace current page in history
-navigate("/products", { replace: true });
-```
-
-### 5. Data Fetching with Loading States (`src/pages/ProductsPage.tsx`)
-
-Demonstrates:
-
-- `useState` for managing loading, error, and data states
-- `useEffect` for side effects (data fetching)
-- Loading spinners and error handling
-- Conditional rendering based on state
-
-```typescript
-const [products, setProducts] = useState<Product[]>([]);
-const [loading, setLoading] = useState(true);
-const [error, setError] = useState<string | null>(null);
-
-useEffect(() => {
-  const fetchProducts = async () => {
-    try {
-      setLoading(true);
-      // Simulate API call
-      const data = await fetchProductsFromAPI();
-      setProducts(data);
-    } catch (err) {
-      setError("Failed to load products");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  fetchProducts();
-}, []);
-```
-
-### 6. Dynamic Routes with useParams (`src/pages/ProductDetailPage.tsx`)
-
-Shows how to:
-
-- Access URL parameters with `useParams`
-- Fetch data based on route parameters
-- Handle invalid parameters
-- Create breadcrumb navigation
-
-```typescript
-const { id } = useParams<{ id: string }>();
-
-useEffect(() => {
-  if (id) {
-    fetchProductById(Number(id));
-  }
-}, [id]);
-```
-
-### 7. Form Handling (`src/pages/ContactPage.tsx`)
-
-Demonstrates:
-
-- Form state management
-- Form validation
-- Navigation after successful submission
-- Loading states during submission
-
-```typescript
-const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
-
-  if (validateForm()) {
-    setIsSubmitting(true);
-    try {
-      await submitForm(formData);
-      setIsSubmitted(true);
-      // Navigate to home page after 3 seconds
-      setTimeout(() => navigate("/"), 3000);
-    } catch (error) {
-      setError("Submission failed");
-    } finally {
-      setIsSubmitting(false);
-    }
-  }
-};
-```
-
-## 🎯 Key React Router Concepts Explained
-
-### createBrowserRouter
-
-- Modern router setup using HTML5 History API
-- Creates clean URLs without hash fragments
-- Supports server-side rendering
-
-### RouterProvider
-
-- Component that renders the router
-- Makes routing context available throughout the app
-- Handles all routing logic behind the scenes
-
-### Link Component
-
-- Declarative navigation component
-- Prevents page reloads for better UX
-- Renders as an `<a>` tag but handles client-side navigation
-
-### useNavigate Hook
-
-- Imperative navigation function
-- Useful for programmatic navigation (form submissions, conditional navigation)
-- Returns a function that can navigate to different routes
-
-### useParams Hook
-
-- Extracts parameters from the current URL
-- Essential for dynamic routes
-- Returns an object with parameter key-value pairs
-
-### useLocation Hook
-
-- Returns the current location object
-- Useful for determining active navigation items
-- Provides access to pathname, search, and hash
-
-## 🎨 Styling
-
-The demo uses:
-
-- **React Bootstrap**: For UI components and responsive design
-- **React Icons**: For consistent iconography
-- **Custom CSS**: For enhanced visual effects and animations
-
-## 🧪 Testing the Demo
-
-1. **Home Page**: Navigate between different sections using the navbar
-2. **About Page**: Try the navigation examples to see `useNavigate` in action
-3. **Products Page**: Watch the loading state, then click on products to see dynamic routing
-4. **Product Detail Page**: Notice how the URL changes and content updates based on the ID
-5. **Contact Page**: Fill out the form to see navigation after submission
-
-## 📖 Additional Resources
-
-- [React Router Documentation](https://reactrouter.com/)
-- [React Router v6 Migration Guide](https://reactrouter.com/docs/en/v6/upgrading/v5)
-- [React Bootstrap Documentation](https://react-bootstrap.github.io/)
-- [React Icons](https://react-icons.github.io/react-icons/)
-
-## 🤝 Contributing
-
-This is a teaching demo, but suggestions for improvements are welcome! Feel free to:
-
-- Add more examples
-- Improve documentation
-- Enhance the UI/UX
-- Add more React Router features
-
-## 📄 License
+## License
 
 This project is open source and available under the [MIT License](LICENSE).
-
----
-
-**Happy Learning! 🚀**
-
-This demo is designed to help you understand React Router v6 fundamentals through practical examples. Each component includes detailed comments explaining the concepts being demonstrated.

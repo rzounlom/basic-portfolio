@@ -1,16 +1,15 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 
-// Import all our page components
-import HomePage from "./pages/HomePage";
-import AboutPage from "./pages/AboutPage";
-import ProductsPage from "./pages/ProductsPage";
-import ProductDetailPage from "./pages/ProductDetailPage";
+import { RouterProvider, createBrowserRouter } from "react-router-dom";
+
 import ContactPage from "./pages/ContactPage";
+import HomePage from "./pages/HomePage";
+import ProjectDetailPage from "./pages/ProjectDetailPage";
+import ProjectsPage from "./pages/ProjectsPage";
 
 /**
- * This is the main router configuration for our React Router demo.
+ * This is the main router configuration for our Web Developer Portfolio site.
  *
  * createBrowserRouter is the modern way to set up routing in React Router v6.
  * It creates a router that uses the HTML5 History API for clean URLs.
@@ -27,16 +26,12 @@ const router = createBrowserRouter([
     element: <HomePage />,
   },
   {
-    path: "/about",
-    element: <AboutPage />,
+    path: "/projects",
+    element: <ProjectsPage />,
   },
   {
-    path: "/products",
-    element: <ProductsPage />,
-  },
-  {
-    path: "/products/:id", // The :id is a dynamic parameter that can be accessed with useParams
-    element: <ProductDetailPage />,
+    path: "/projects/:id", // The :id is a dynamic parameter that can be accessed with useParams
+    element: <ProjectDetailPage />,
   },
   {
     path: "/contact",
